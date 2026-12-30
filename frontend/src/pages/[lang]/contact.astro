@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InquiryForm from '../../components/InquiryForm.astro';
+import { LOCALE_CODES, localizedPath } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+import { loadContent } from '../../lib/wp';
+import { absUrl, breadcrumbSchema } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return LOCALE_CODES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const { site, pages } = await loadContent();
+const contact = pages.contact ?? {};
+const c = site.contact;
+const siteUrl = Astro.site?.toString();
+const schemas = [
+  breadcrumbSchema([
+    { name: t(lang, 'nav.home'), url: absUrl(localizedPath(lang), siteUrl) },
+    { name: t(lang, 'contact.title'), url: absUrl(localizedPath(lang, 'contact/'), siteUrl) },
+  ]),
+];
+const show = (v: string) => (!v || v.startsWith('PLACEHOLDER') ? 'TO BE CONFIRMED' : v);
+---
+
+<BaseLayout lang={lang} title={t(lang, 'contact.title')} description={t(lang, 'contact.intro')} path="contact/" site={site} schemas={schemas}>
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={localizedPath(lang)}>{t(lang, 'nav.home')}</a> / {t(lang, 'contact.title')}</nav>
+      <span class="eyebrow">{t(lang, 'contact.eyebrow')}</span>
+      <h1>{t(lang, 'contact.title')}</h1>
+      <p>{t(lang, 'contact.intro')}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container detail-layout">
+      <InquiryForm lang={lang} site={site} />
+      <div>
+        <h2>{t(lang, 'contact.detailsTitle')}</h2>
+        <dl class="detail-specs">
+          <div class="spec-row"><dt>Export entity</dt><dd>{site.brand.exporter}</dd></div>
+          <div class="spec-row"><dt>Email</dt><dd><span class:list={[{ placeholder: show(c.exportEmail) === 'TO BE CONFIRMED' }]}>{show(c.exportEmail)}</span></dd></div>
+          <div class="spec-row"><dt>WhatsApp</dt><dd><span class:list={[{ placeholder: show(c.whatsapp) === 'TO BE CONFIRMED' }]}>{show(c.whatsapp)}</span></dd></div>
+          <div class="spec-row"><dt>Phone</dt><dd><span class:list={[{ placeholder: show(c.phone) === 'TO BE CONFIRMED' }]}>{show(c.phone)}</span></dd></div>
+          <div class="spec-row"><dt>Contact</dt><dd><span class:list={[{ placeholder: show(c.contactPerson) === 'TO BE CONFIRMED' }]}>{show(c.contactPerson)}</span></dd></div>
+          <div class="spec-row"><dt>Office</dt><dd><span class:list={[{ placeholder: show(c.officeAddress) === 'TO BE CONFIRMED' }]}>{show(c.officeAddress)}</span></dd></div>
+          <div class="spec-row"><dt>Factory</dt><dd>{c.factoryLocation}</dd></div>
+          <div class="spec-row"><dt>After-sales SLA</dt><dd>{c.responseSla}</dd></div>
+        </dl>
+        <h2>{t(lang, 'contact.checklistTitle')}</h2>
+        <ul class="checklist">{(contact.checklist ?? []).map((x: string) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

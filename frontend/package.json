@@ -1,0 +1,22 @@
+{
+  "name": "echo5f-tianshang-export",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Astro static front end for Headless WordPress (Tianshang / Chengdu Paerfei export site)",
+  "scripts": {
+    "sync:seed": "node scripts/sync-seed.mjs",
+    "dev": "npm run sync:seed && astro dev",
+    "build": "npm run sync:seed && astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.2.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.7.3"
+  }
+}

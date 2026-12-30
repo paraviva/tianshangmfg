@@ -1,0 +1,52 @@
+---
+import { LOCALES, localizedPath } from '../i18n/config';
+import { t } from '../i18n/ui';
+import type { SiteInfo } from '../lib/wp';
+
+interface Props { lang: string; site: SiteInfo; currentPath: string; }
+const { lang, site, currentPath } = Astro.props;
+const navItems = [
+  { key: 'nav.home', path: '' },
+  { key: 'nav.products', path: 'products/' },
+  { key: 'nav.industries', path: 'industries/architectural-sealing/' },
+  { key: 'nav.about', path: 'about/' },
+  { key: 'nav.projects', path: 'projects/' },
+  { key: 'nav.insights', path: 'news/' },
+  { key: 'nav.contact', path: 'contact/' },
+];
+const root = currentPath === '' ? '/' : currentPath;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={localizedPath(lang)} aria-label={site.brand.shortName}>
+      <span class="brand-mark">TS</span>
+      <span>{site.brand.shortName}<small>{site.brand.exporter}</small></span>
+    </a>
+    <nav class="nav" data-nav aria-label="Main navigation">
+      {navItems.map((item) => (
+        <a href={localizedPath(lang, item.path)} aria-current={root === item.path ? 'page' : undefined}>
+          {t(lang, item.key)}
+        </a>
+      ))}
+    </nav>
+    <div class="header-actions">
+      <label class="sr-only" for="lang-select" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Language</label>
+      <select id="lang-select" class="lang-select" aria-label="Language" data-lang-select>
+        {LOCALES.map((l) => (
+          <option value={l.code} selected={l.code === lang}>{l.label}</option>
+        ))}
+      </select>
+      <a class="btn btn-primary btn-sm" href={localizedPath(lang, 'contact/')}>{t(lang, 'hero.ctaPrimary')}</a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</header>
+<script>
+  const select = document.querySelector<HTMLSelectElement>('[data-lang-select]');
+  select?.addEventListener('change', () => {
+    const prefix = window.location.pathname.match(/^\/[a-z]{2}(?=\/|$)/i)?.[0] ?? '';
+    const rest = window.location.pathname.slice(prefix.length);
+    window.location.href = `/${select.value}${rest}${window.location.search}`;
+  });
+</script>

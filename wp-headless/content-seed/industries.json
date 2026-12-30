@@ -1,0 +1,94 @@
+[
+  {
+    "slug": "architectural-sealing",
+    "title": "Architectural & Window-Door Sealing",
+    "shortTitle": "Architectural",
+    "category": "architectural",
+    "eyebrow": "INDUSTRY SOLUTION 01",
+    "hero": "Weather-tight sealing for windows, curtain walls and building envelopes",
+    "summary": "High-elasticity extruded profiles that stay sealed through decades of thermal movement, UV exposure and rain. Supplied to residential towers, commercial complexes, airports, theatres and university campuses across China, with custom tooling for overseas profile systems.",
+    "materials": [
+      "EPDM (ethylene propylene diene monomer) — ozone, weather and temperature resistance from -60°C to 150°C",
+      "PVC / modified PVC — cost-effective rigid-flexible combinations",
+      "Silicone (MVQ) — high-temperature and food-grade applications",
+      "TPV / TPE / TPR — recyclable thermoplastic elastomer profiles",
+      "PU and CR — specialty mechanical and oil-resistant requirements",
+      "Co-extruded foam and full-foam composite profiles"
+    ],
+    "applications": [
+      "Aluminium and uPVC window and door gaskets",
+      "Glazing beads, interior and exterior glass gaskets",
+      "Curtain wall and facade weather seals",
+      "Flame-retardant and oil-resistant building seals",
+      "Foam-filled, corded and co-extruded composite strips"
+    ],
+    "image": "/images/about/about-01-22657800_1766113549.png",
+    "faq": [
+      {
+        "q": "Which material should I choose for exterior window sealing?",
+        "a": "EPDM is the most widely used exterior material thanks to excellent ozone and weather resistance and a service range of -60°C to 150°C. For very high-temperature or colour-critical glazing, silicone is an alternative."
+      },
+      {
+        "q": "Can you produce to our profile drawing or sample?",
+        "a": "Yes. We support custom die design and tooling, material formulation and colour matching. Send your CAD drawing, profile section or physical sample for a quotation."
+      }
+    ]
+  },
+  {
+    "slug": "marine-sealing",
+    "title": "Marine & Shipbuilding Sealing",
+    "shortTitle": "Marine",
+    "category": "marine",
+    "eyebrow": "INDUSTRY SOLUTION 02",
+    "hero": "Watertight, fire-rated and impact-absorbing rubber profiles for vessels and ports",
+    "summary": "A dedicated marine profile range covering watertight doors, hatch covers, fenders, anti-collision strips and fire-rated seals. Manufactured on co-extrusion and TPE lines with strict dimensional control for repeatable fit on steel and aluminium structures.",
+    "materials": [
+      "Marine-grade EPDM for long-term salt-spray and ozone resistance",
+      "Flame-retardant elastomer compounds for fire-rated door and bulkhead seals",
+      "High-elasticity solid and foam composite profiles for impact absorption",
+      "Custom hardness and compression-set formulations"
+    ],
+    "applications": [
+      "Watertight door and hatch cover gaskets",
+      "Marine fender and dock bumper strips",
+      "Anti-collision and edge protection profiles",
+      "Fire-rated sealing strips",
+      "Pipe, cable, deck drainage and ventilation seals"
+    ],
+    "image": "/images/about/about-02-22657841_1766113692.png",
+    "faq": [
+      {
+        "q": "Do you supply profiles for both new builds and retrofit maintenance?",
+        "a": "Yes. We can match an existing profile cross-section from a sample or drawing and produce short replacement runs as well as bulk orders."
+      }
+    ]
+  },
+  {
+    "slug": "automotive-sealing",
+    "title": "Automotive Weatherstripping",
+    "shortTitle": "Automotive",
+    "category": "automotive",
+    "eyebrow": "INDUSTRY SOLUTION 03",
+    "hero": "Door, window and sunroof weatherstrips for noise, water and dust control",
+    "summary": "Precision extruded sealing and trim profiles for vehicle bodies — combining elastic sealing, acoustic damping and edge protection. Produced with high-elasticity formulations and high-precision dies for consistent profile fit and assembly performance.",
+    "materials": [
+      "EPDM compound for exterior weather resistance and low-temperature flexibility",
+      "Co-extruded dense/foam profiles for compression and sound absorption",
+      "TPV/TPE for lightweight, recyclable trim applications"
+    ],
+    "applications": [
+      "Sunroof and roof opening seals",
+      "Door surround and door-edge binding strips",
+      "Door soundproofing and anti-collision strips",
+      "Glass retainer and channel seals",
+      "Boot, bonnet and engine-compartment sealing"
+    ],
+    "image": "/images/about/about-03-22657837_1766113669.png",
+    "faq": [
+      {
+        "q": "Can you develop a weatherstrip to OEM profile specifications?",
+        "a": "Yes. Share the section drawing, tolerance requirements and performance targets; our engineering team will propose compound and die options and produce samples for fit testing."
+      }
+    ]
+  }
+]

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>匹克球 B2B + B2C 混合站技术方案与报价 | ECHO 5F.</title>
+<style>
+:root{
+  --accent:#FFFFFF;
+  --accent-soft:#1C1C1C;
+  --ink:#F5F5F5;
+  --muted:#9B9B9B;
+  --line:#2B2B2B;
+  --bg:#000000;
+  --card:#0D0D0D;
+  --card-alt:#141414;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.7;font-size:15px}
+.page{max-width:1120px;margin:0 auto;padding:40px 32px 56px}
+header{display:flex;align-items:center;justify-content:space-between;gap:28px;padding-bottom:24px;border-bottom:3px solid var(--accent)}
+.logo{flex:none;display:flex;flex-direction:column;gap:6px;font-family:"Helvetica Neue","Segoe UI",Arial,sans-serif;color:var(--ink)}
+.logo-main{font-size:36px;line-height:1;font-weight:700;letter-spacing:-.035em;white-space:nowrap;color:#5B7BFF}
+.logo-sub{font-size:10.5px;line-height:1.2;font-weight:300;letter-spacing:.22em;white-space:nowrap;color:rgba(91,123,255,.8)}
+.head-right{text-align:right}
+.head-right h1{margin:0;font-size:46px;line-height:1.18;font-weight:800;color:var(--accent);letter-spacing:.5px}
+.head-right .sub{margin:10px 0 0;color:#D0D0D0;font-size:17px}
+.tag{display:inline-block;margin-top:10px;font-size:11px;letter-spacing:3px;color:var(--muted);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta .chip{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:13px;color:#E2E2E2}
+.meta .chip b{color:var(--accent)}
+.hero-price{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin:20px 0 22px;background:var(--accent-soft);border:1px solid #3A3A3A;border-left:5px solid var(--accent);border-radius:0 12px 12px 0;padding:24px 28px;align-items:center}
+.hero-price .label{font-size:13px;letter-spacing:2px;color:var(--muted);font-weight:600}
+.hero-price .amount{font-size:88px;line-height:1.05;font-weight:800;color:var(--accent);letter-spacing:-2px;margin:6px 0 4px}
+.hero-price .amount small{font-size:26px;font-weight:600;letter-spacing:0;margin-right:6px}
+.hero-price .cn{font-size:15px;color:#DCDCDC}
+.hero-price .client{border-left:1px solid #3A3A3A;padding-left:24px}
+.hero-price .client .k{font-size:11px;letter-spacing:2px;color:var(--muted);margin-bottom:6px}
+.hero-price .client .v{font-size:19px;font-weight:700;color:var(--accent);line-height:1.45}
+.hero-price .client .d{font-size:14px;color:#CFCFCF;margin-top:10px;line-height:1.8}
+.lead{margin:0 0 20px;padding:16px 20px;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;color:#E2E2E2;font-size:17px;line-height:1.75}
+.lead b{color:var(--accent)}
+h2{font-size:21px;margin:32px 0 14px;color:var(--accent);display:flex;align-items:center;gap:10px;letter-spacing:.3px}
+h2::before{content:"";width:5px;height:20px;background:var(--accent);border-radius:2px}
+.table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
+th,td{padding:12px 15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--card-alt);color:var(--accent);font-weight:600;white-space:nowrap;border-bottom:1px solid #444}
+thead th:first-child{width:130px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#0A0A0A}
+td.dim{font-weight:600;color:var(--accent);white-space:nowrap;background:var(--accent-soft)}
+.total-row td{background:#1C1C1C;color:var(--accent);font-weight:700;font-size:16px;border-top:2px solid var(--accent)}
+.total-row .sum{font-size:24px;letter-spacing:.5px}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-blue{background:#1C1C1C;color:#FFFFFF}
+.b-teal{background:#1C1C1C;color:#C9C9C9}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;border-top:3px solid var(--accent)}
+.card.alt{border-top-color:#777}
+.card h3{margin:0 0 3px;font-size:18px;color:var(--accent)}
+.card.alt h3{color:#E8E8E8}
+.card .role{font-size:12px;color:var(--muted);margin-bottom:12px;letter-spacing:.5px}
+.card ul{margin:0;padding-left:18px}
+.card li{margin-bottom:6px}
+.card li span{color:var(--muted)}
+.bar{height:5px;background:#242424;border-radius:3px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.card.alt .bar i{background:#9A9A9A}
+.bar-label{font-size:11px;color:var(--muted);margin-top:5px}
+.flow td:nth-child(2){font-weight:600;color:var(--accent)}
+.flow td:nth-child(3){color:#D0D0D0}
+.eco{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.eco .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.eco h4{margin:0 0 10px;font-size:16px;color:var(--accent)}
+.eco p{margin:0 0 8px;font-size:14px}
+.eco .note{background:var(--accent-soft);border-left:2px solid #666;color:#D8D8D8;padding:9px 12px;border-radius:0 6px 6px 0;font-size:13px;margin-top:10px}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.five .f{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.five .f .n{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:700}
+.five .f h4{margin:6px 0 6px;font-size:14px;color:var(--accent)}
+.five .f p{margin:0;font-size:12px;color:#CFCFCF;line-height:1.6}
+.logo-wall{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.logo-group{margin-bottom:18px}
+.logo-group:last-child{margin-bottom:0}
+.logo-group h4{margin:0 0 12px;font-size:12px;letter-spacing:1px;color:var(--muted);font-weight:600}
+.logo-row{display:flex;flex-wrap:wrap;gap:10px}
+.logo-item{display:flex;align-items:center;gap:8px;padding:8px 13px;background:var(--card-alt);border:1px solid var(--line);border-radius:8px;font-size:13px;color:#E6E6E6;min-width:110px}
+.logo-item svg{width:14px;height:14px;fill:#F0F0F0;flex:none}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;font-size:12px;color:var(--muted)}
+footer .sig{font-size:18px;letter-spacing:3px;color:var(--accent);font-weight:700}
+footer .right{text-align:right;line-height:1.9}
+footer .contact{color:var(--accent);font-weight:600}
+@media(max-width:820px){.hero-price{grid-template-columns:1fr}.hero-price .client{border-left:none;border-top:1px solid #3A3A3A;padding-left:0;padding-top:16px}.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.cards,.eco{grid-template-columns:1fr}header{flex-direction:column;align-items:flex-start}.head-right{text-align:left}.head-right h1{font-size:34px}.head-right .sub{font-size:15px}.hero-price .amount{font-size:62px}.page{padding:24px 18px 36px}.logo-item{min-width:100px}footer{flex-direction:column;align-items:flex-start}footer .right{text-align:left}}
+@media print{
+  body{background:#fff;color:#111;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{max-width:none;padding:0}
+  header{border-bottom-color:#111}
+  .head-right h1,.head-right .sub,.tag,h2,.card h3,.eco h4,.five .f h4,.hero-price .amount,.hero-price .client .v,.total-row td,.logo .sig,footer .sig{color:#111}
+  .logo-main,.logo-sub{color:#111}
+  .lead,.hero-price{background:#f3f3f3;border-color:#999;border-left-color:#111;color:#222}
+  .lead b,.hero-price .client .v,.meta .chip b,.dim,.flow td:nth-child(2),.card li span,.card li,.eco p{color:#111}
+  .table-wrap,.card,.eco .box,.logo-wall,.five .f,.meta .chip,.logo-item{background:#fff;border-color:#bbb}
+  thead th{background:#eee;color:#111;border-bottom-color:#888}
+  tbody tr:nth-child(even){background:#fafafa}
+  .total-row td{background:#eee;color:#111}
+  .bar i{background:#444}.card.alt .bar i{background:#777}
+  .meta .chip,.logo-item{color:#222}
+  .five .f p,.hero-price .cn,.hero-price .client .d,.hero-price .label,.hero-price .client .k,.eco .note,.bar-label,.card .role{color:#444}
+  h2,.card,.table-wrap,.eco .box,.logo-wall,.hero-price{break-inside:avoid}
+  h2{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="logo">
+    <div class="logo-main">ECHO 5F.</div>
+    <div class="logo-sub">FROM SIGNAL TO SYSTEM.</div>
+  </div>
+  <div class="head-right">
+    <h1>匹克球 B2B + B2C 混合站<br>技术方案与报价</h1>
+    <p class="sub">Pickleball · 起订量小，也能「小单在线收 + 大单在线询」</p>
+    <div class="tag">FROM SIGNAL TO SYSTEM.</div>
+  </div>
+</header>
+
+<div class="meta">
+  <div class="chip"><b>致</b> 深圳市江洲国际物流有限公司 · 陈文杰 13927450105</div>
+  <div class="chip"><b>方案</b> 纯 Headless Shopify + Astro 统一前端</div>
+  <div class="chip"><b>报价日期</b> 2026-12-24</div>
+  <div class="chip"><b>有效期</b> 30 天</div>
+</div>
+
+<div class="hero-price">
+  <div>
+    <div class="label">PROJECT TOTAL · 含税总价</div>
+    <div class="amount"><small>¥</small>16,888</div>
+    <div class="cn">人民币壹万陆仟捌佰捌拾捌元整 · 可开具增值税发票</div>
+  </div>
+  <div class="client">
+    <div class="k">CLIENT / 客户信息</div>
+    <div class="v">深圳市江洲国际物流有限公司</div>
+    <div class="d">联系人：陈文杰 13927450105<br>项目：匹克球拍 / 球 / 配件 B + C 无头混合站<br>建议周期：约 30 个工作日（资料齐备起算）</div>
+  </div>
+</div>
+
+<div class="lead">
+  <b>核心结论：</b>建议采用 <b>纯 Headless Shopify 无头 SaaS 混合架构</b>：Shopify 作为唯一后端，统管商品、库存、内容、购物车与托管 Checkout；<b>Astro + Islands</b> 自建全站统一前端，同时承载 B 端品牌/询盘与 C 端浏览/加购，结账跳转 Shopify 托管页面。无需 WordPress、不维护第二套后台——支付合规由 Shopify 承担，视觉、SEO 与数据口径全站统一。
+</div>
+
+<h2>一、为什么纯 Headless Shopify 最适合本项目</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>维度</th><th>B 端 · 批发 / 经销 / 团购</th><th>C 端 · 零售 / 球友 / 补货</th></tr></thead>
+<tbody>
+<tr><td class="dim">目标客户</td><td>体育用品经销商、球馆、企业团购、礼品采购</td><td>个人玩家、球友社群、小批量自用与补货</td></tr>
+<tr><td class="dim">核心动作</td><td>看规格与 MOQ / 阶梯价 → 提交 RFQ → 线下签约对公结算</td><td>选规格配色 → 加购 → 托管结账 → 订单追踪 / 售后</td></tr>
+<tr><td class="dim">页面承载</td><td><b>统一 Astro 前端</b>（静态 HTML + Islands 按需交互）</td><td><b>同一套 Astro 前端</b>（商品详情页直接加购）</td></tr>
+<tr><td class="dim">后端能力</td><td>Shopify Pages + Metaobjects（MOQ、阶梯价、政策、指南）</td><td>Shopify Products / Variants / Inventory / Cart / Checkout</td></tr>
+<tr><td class="dim">支付与合规</td><td>RFQ 表单经 Serverless 通知，不走在线卡支付，规避大额手续费与拒付</td><td>Shopify 托管 Checkout，PCI DSS 由平台承担，不触碰卡号</td></tr>
+<tr><td class="dim">业务价值</td><td>沉淀品牌与自然流量，承接高客单批量订单</td><td>起订量小也能直接成交，降低询盘流失，立即回款</td></tr>
+</tbody>
+</table>
+</div>
+<div class="lead" style="margin-top:14px;font-size:14px">
+  <b>单后端判断：</b>匹克球拍 / 球 / 配件 SKU 少、起订量小，Shopify 的 Pages + Metaobjects 已足够承载 B 端内容，无需额外 CMS。一个后台改价改稿，B/C 两端实时同步，省去双库复制与双系统维护。
+</div>
+
+<h2>二、无头架构总览与前端选型</h2>
+<div class="table-wrap">
+<table class="flow">
+<thead><tr><th>架构层级</th><th>承担方</th><th>职责与边界</th><th>关键技术</th></tr></thead>
+<tbody>
+<tr><td>统一前端层</td><td>Astro + Islands</td><td>B / C 一套视觉、路由与设计系统；商品与内容页静态输出，购物车 / 筛选 / RFQ 表单按需水合</td><td>Astro · Tailwind CSS · TypeScript</td></tr>
+<tr><td>唯一后端 SaaS</td><td>Headless Shopify</td><td>商品与变体、库存价格、Cart、Pages + Metaobjects 内容、托管 Checkout</td><td>Storefront API · Admin API（仅服务端）</td></tr>
+<tr><td>业务分流层</td><td>前端 + Serverless</td><td>零售加购跳托管 Checkout；批发 RFQ 表单经 Serverless 发邮件 / 企微通知</td><td>Serverless Function · Webhook</td></tr>
+<tr><td>数据与同步层</td><td>Webhook + 分析</td><td>Shopify Webhook 触发前端增量更新；UTM 归因、转化事件与订单通知</td><td>Deploy Hook · GA4 · 邮件 / 企微</td></tr>
+</tbody>
+</table>
+</div>
+<div class="eco" style="margin-top:14px">
+  <div class="box">
+    <h4>为什么前端选 Astro + Islands，而非 Next.js</h4>
+    <p><b>性能与 SEO：</b>≤ 30 SKU、内容量小，静态 HTML + 默认零 JS，LCP 最优，最适合靠自然流量获客。</p>
+    <p><b>补齐短板：</b>Astro 原生交易能力弱，但商品 / Cart / Checkout 全交给 Shopify，恰好各司其职。</p>
+    <p><b>交付成本：</b>构建与托管简单（Vercel / Cloudflare Pages），运维负担与费用低于 Next.js。</p>
+    <div class="note">结论：在当前 SKU 与支付边界下，Astro + Islands 是最适合的前端，不是妥协，而是匹配。</div>
+  </div>
+  <div class="box">
+    <h4>演进路径：什么时候才需要换 Next.js</h4>
+    <p><b>扩容信号：</b>SKU 扩至 2,000+、多语言多站点、会员体系、订阅或复杂促销时，再迁移至 Next.js App Router。</p>
+    <p><b>无痛迁移：</b>Shopify + Storefront API 后端完全不动，只替换前端渲染层，订单与数据连续。</p>
+    <p><b>预留设计：</b>API 契约与 Metaobjects 内容模型按无头标准建立，不为单一框架写死。</p>
+    <div class="note">先用最轻的正确架构上线，业务上量后再升级前端，避免一开始就为用不上的复杂度买单。</div>
+  </div>
+</div>
+
+<h2>三、支付、API 安全与内容建模</h2>
+<div class="eco">
+  <div class="box">
+    <h4>无头模式下的支付与安全</h4>
+    <p><b>托管 Checkout：</b>无头不等于自己收卡。结账仍走 Shopify 托管页面，PCI DSS Level 1、3DS2 风控、拒付与退款由平台承担。</p>
+    <p><b>Token 边界：</b>浏览器端只使用 Storefront API 公钥；Admin API 密钥仅存服务端 Serverless，不进前端代码与仓库。</p>
+    <p><b>收款通道：</b>海外主体可开 Shopify Payments + PayPal；中国大陆主体建议 PayPal + 空中云汇 / PingPong，国内订单可另接支付宝 / 微信。</p>
+    <div class="note">通道开户资质、Shopify 月租与交易手续费由客户与 Shopify / 支付服务商直接结算，不含在本次开发费内；我们负责配置与测试单验证。</div>
+  </div>
+  <div class="box">
+    <h4>Shopify 如何承载 B 端内容</h4>
+    <p><b>Pages / Blog：</b>品牌介绍、应用场景、球拍选购指南、经销商政策与新闻内容。</p>
+    <p><b>Metaobjects / Metafields：</b>球拍系列、MOQ 与阶梯价、规格参数、FAQ 结构化字段，绑定商品统一维护。</p>
+    <p><b>同步机制：</b>价格、库存与内容变更经 Shopify Webhook 触发前端增量更新，不复制商品库、不做双库对账。</p>
+    <div class="note">适用边界：超长文 CMS 与复杂多语言工作流不如专业 CMS，但匹克球站当前内容规模下完全够用，且省去第二套后台。</div>
+  </div>
+</div>
+
+<h2>四、交付功能清单</h2>
+<div class="cards">
+  <div class="card">
+    <h3>B 端 · 品牌与询盘</h3><div class="role">ASTRO 前端 × SHOPIFY PAGES / METAOBJECTS</div>
+    <ul>
+      <li><span>首页：</span>大标题品牌视觉、品类入口、核心卖点与询盘引导</li>
+      <li><span>产品展示：</span>Storefront API 实时拉取规格、MOQ 与阶梯价，无双库复制</li>
+      <li><span>RFQ 询盘：</span>采购数量、目标市场、定制与包装需求 → Serverless 邮件 / 企微通知</li>
+      <li><span>内容与资料：</span>经销申请、选购指南、FAQ 与产品资料（Shopify 后台维护）</li>
+      <li><span>SEO 基础：</span>静态 HTML、TDK、Sitemap、结构化数据与 GEO 可引用段落</li>
+    </ul>
+    <div class="bar"><i style="width:100%"></i></div><div class="bar-label">覆盖：品牌呈现 / 自然流量 / 批量线索</div>
+  </div>
+  <div class="card">
+    <h3>C 端 · 无头商品与结算</h3><div class="role">STOREFRONT API + 托管 CHECKOUT</div>
+    <ul>
+      <li><span>商品呈现：</span>统一前端列表 / 详情页，变体（拍型 / 重量 / 配色 / 套装）与实时库存</li>
+      <li><span>无头购物车：</span>Storefront API 创建与更新 Cart，全站一套视觉无跳转割裂</li>
+      <li><span>托管结账：</span>跳转 Shopify Checkout 完成支付、税费、运费与订单确认</li>
+      <li><span>上架范围：</span>≤ 30 个 SKU 录入、Webhook 同步订单状态与通知</li>
+      <li><span>转化基础：</span>移动端体验、转化事件与弃购召回基础配置</li>
+    </ul>
+    <div class="bar"><i style="width:100%"></i></div><div class="bar-label">覆盖：在线下单 / 安全支付 / 订单履约</div>
+  </div>
+  <div class="card alt">
+    <h3>双端打通与数据</h3><div class="role">UNIFIED FRONTEND · 一站双轨</div>
+    <ul>
+      <li><span>同页分流：</span>同一商品详情页双入口——零售「立即购买」/ 批发「批量询价」</li>
+      <li><span>体验一致：</span>统一域名、导航、设计系统与搜索筛选，无双站割裂</li>
+      <li><span>数据归档：</span>GA4 转化事件、UTM 追踪、询盘与订单通知统一口径</li>
+      <li><span>内容同步：</span>Shopify Webhook 触发前端增量更新，价格库存实时一致</li>
+    </ul>
+    <div class="bar"><i style="width:90%"></i></div><div class="bar-label">覆盖：线索与订单可归因、可沉淀</div>
+  </div>
+  <div class="card alt">
+    <h3>上线交付与保障</h3><div class="role">DELIVERY · 验收与陪跑</div>
+    <ul>
+      <li><span>测试验收：</span>Storefront API、Cart、Checkout 沙箱、RFQ 表单与多端兼容测试</li>
+      <li><span>部署上线：</span>Astro 前端部署至 Vercel / Cloudflare，配置域名、SSL、缓存与 Webhook</li>
+      <li><span>交付物：</span>账号清单、API 配置说明、操作手册与部署文档</li>
+      <li><span>售后支持：</span>后台操作培训 1 次 + 上线后 30 天技术支持</li>
+    </ul>
+    <div class="bar"><i style="width:100%"></i></div><div class="bar-label">覆盖：可用、可维护、可交接</div>
+  </div>
+</div>
+
+<h2>五、报价明细（含税）</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>序号</th><th>报价项</th><th>主要交付内容</th><th>金额（含税）</th></tr></thead>
+<tbody>
+<tr><td class="dim">01</td><td><b>需求与无头架构设计 / 视觉规范</b></td><td>B/C 流程梳理、Headless Shopify 商品 / 内容模型设计、Astro 页面结构与视觉规范</td><td><b>¥2,888</b></td></tr>
+<tr><td class="dim">02</td><td><b>B 端品牌与询盘前端</b></td><td>Astro 品牌首页与产品展示、Metaobjects 内容建模、RFQ / 经销申请表单 + Serverless 通知、SEO 基础</td><td><b>¥4,888</b></td></tr>
+<tr><td class="dim">03</td><td><b>C 端无头交易对接</b></td><td>Storefront API 商品 / 变体 / Cart 对接、≤ 30 SKU 上架、托管 Checkout 与支付配置、沙箱测试、Webhook 同步</td><td><b>¥5,888</b></td></tr>
+<tr><td class="dim">04</td><td><b>联调上线与售后支持</b></td><td>双端联调、前端部署与 Webhook 增量更新配置、全链路测试、培训 1 次 + 30 天技术支持</td><td><b>¥3,224</b></td></tr>
+<tr class="total-row"><td colspan="3">含税总价 · 人民币壹万陆仟捌佰捌拾捌元整</td><td class="sum">¥16,888</td></tr>
+</tbody>
+</table>
+</div>
+<div class="lead" style="margin-top:14px;font-size:14px">
+  <b>商务条款：</b>本报价为含税价，可开具增值税发票；报价有效期 30 天；建议付款节奏为 <b>签约 50% 启动 + 上线验收 50% 尾款</b>；项目周期约 30 个工作日，自需求与素材齐备之日起算。<b>成本边界：</b>单语言、≤ 30 SKU、标准托管 Checkout，不含会员 / 订阅 / ERP 深度对接与第三方付费 App。
+</div>
+
+<h2>六、交付节奏与不含范围</h2>
+<div class="eco">
+  <div class="box">
+    <h4>交付节奏（约 30 个工作日）</h4>
+    <p><b>第 1 周：</b>需求确认、Headless Shopify 商品 / 内容模型定稿、视觉规范与页面结构确认。</p>
+    <p><b>第 2–3 周：</b>Astro 统一前端开发、Shopify 商品与 Metaobjects 内容录入并行推进。</p>
+    <p><b>第 4 周：</b>托管 Checkout 与收款通道配置、Webhook 联调、测试验收与正式上线。</p>
+    <div class="note">需客户提供：品牌资料与 Logo、产品图文与规格、MOQ / 阶梯价策略、收款主体与通道资质、域名。</div>
+  </div>
+  <div class="box">
+    <h4>不含范围（客户自付或另计）</h4>
+    <p><b>第三方持续费用：</b>Shopify 月租、支付通道交易手续费、提现汇损、前端托管、域名与企业邮箱。</p>
+    <p><b>内容与素材：</b>超出 30 个 SKU 的批量上架、专业产品摄影、多语言全文翻译。</p>
+    <p><b>增值项：</b>会员 / 订阅 / 第三方付费 App、广告投放与社媒代运营、ERP / 物流深度接口、定制插件。</p>
+    <div class="note">第三方账号可协助开户与配置，费用按实际开通的服务由客户自行结算。</div>
+  </div>
+</div>
+
+<h2>七、5F 系统在本项目的落地</h2>
+<div class="five">
+  <div class="f"><div class="n">01 · FRAMEWORK</div><h4>策略框架</h4><p>按 SKU 与支付边界选纯无头 SaaS，单后端不堆系统</p></div>
+  <div class="f"><div class="n">02 · FLOW</div><h4>获客闭环</h4><p>B 端询盘接大单，C 端托管结账收小单，静态站自然引流</p></div>
+  <div class="f"><div class="n">03 · FIGURES</div><h4>数据资产</h4><p>商品、询盘、订单、转化事件统一口径归档，可复盘传承</p></div>
+  <div class="f"><div class="n">04 · FOCUS</div><h4>专注执行</h4><p>聚焦首屏性能、支付安全与 SEO 细节，按时交付</p></div>
+  <div class="f"><div class="n">05 · FUTURE</div><h4>AI 决策</h4><p>结构化 Metaobjects 与 FAQ 内容，预留 GEO / AI 引用能力</p></div>
+</div>
+
+<h2>八、技术生态</h2>
+<div class="logo-wall">
+<div class="logo-group"><h4>统一前端</h4><div class="logo-row">
+  <div class="logo-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Astro</span></div>
+  <div class="logo-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Islands</span></div>
+  <div class="logo-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Tailwind CSS</span></div>
+  <div class="logo-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>TypeScript</span></div>
+</div></div>
+<div class="logo-group"><h4>无头后端与交易</h4><div class="logo-row">
+  <div class="logo-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Headless Shopify</span></div>
+  <div class="logo-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Storefront API</span></div>
+  <div class="logo-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Metaobjects</span></div>
+  <div class="logo-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Shopify Checkout</span></div>
+  <div class="logo-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>PayPal / 空中云汇</span></div>
+</div></div>
+<div class="logo-group"><h4>托管 · 同步 · 数据</h4><div class="logo-row">
+  <div class="logo-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Vercel / Cloudflare</span></div>
+  <div class="logo-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Serverless Function</span></div>
+  <div class="logo-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>Webhook</span></div>
+  <div class="logo-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>GA4</span></div>
+  <div class="logo-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg><span>企业微信 / 邮件通知</span></div>
+</div></div>
+</div>
+
+<footer>
+  <div>
+    <div class="sig">ECHO 5F.</div>
+    <div>ECHO 5F TRADING · DIGITAL GROWTH</div>
+    <div>点滴信号，构筑系统 · 用增长逻辑，放大外贸影响力</div>
+  </div>
+  <div class="right">
+    <div>FROM SIGNAL TO SYSTEM.</div>
+    <div class="contact">江南 · 15216015280</div>
+    <div>5FGEO.COM</div>
+  </div>
+</footer>
+</div>
+</body>
+</html>

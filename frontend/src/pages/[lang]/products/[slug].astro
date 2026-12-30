@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import InquiryForm from '../../../components/InquiryForm.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import { LOCALE_CODES, localizedPath } from '../../../i18n/config';
+import { t } from '../../../i18n/ui';
+import { loadContent } from '../../../lib/wp';
+import { absUrl, breadcrumbSchema, productSchema } from '../../../lib/seo';
+import type { Product } from '../../../lib/wp';
+
+export async function getStaticPaths() {
+  const { products } = await loadContent();
+  return LOCALE_CODES.flatMap((lang) =>
+    products.map((product) => ({ params: { lang, slug: product.slug }, props: { product } })),
+  );
+}
+
+interface Props { product: Product; }
+const { lang } = Astro.params;
+const { product } = Astro.props;
+const { site, products } = await loadContent();
+const siteUrl = Astro.site?.toString();
+const pagePath = `products/${product.slug}/`;
+const pageUrlAbs = absUrl(localizedPath(lang, pagePath), siteUrl);
+const related = products.filter((p) => p.category === product.category && p.slug !== product.slug).slice(0, 3);
+const schemas = [
+  productSchema(product, pageUrlAbs, absUrl(product.image, siteUrl)),
+  breadcrumbSchema([
+    { name: t(lang, 'nav.home'), url: absUrl(localizedPath(lang), siteUrl) },
+    { name: t(lang, 'nav.products'), url: absUrl(localizedPath(lang, 'products/'), siteUrl) },
+    { name: product.title, url: pageUrlAbs },
+  ]),
+];
+---
+
+<BaseLayout lang={lang} title={product.title} description={product.summary} path={pagePath} site={site} schemas={schemas}>
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={localizedPath(lang)}>{t(lang, 'nav.home')}</a> /
+        <a href={localizedPath(lang, 'products/')}>{t(lang, 'nav.products')}</a> /
+        {t(lang, `products.${product.category}`)} / {product.title}
+      </nav>
+      <span class="eyebrow">{t(lang, `products.${product.category}`)}</span>
+      <h1>{product.title}</h1>
+      <p>{product.summary}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container detail-layout">
+      <div>
+        <div class="detail-media">
+          <img src={product.image} alt={`${product.title} profile section`} width="800" height="600" />
+        </div>
+        <dl class="detail-specs">
+          <div class="spec-row"><dt>{t(lang, 'products.materials')}</dt><dd>{product.material}</dd></div>
+          <div class="spec-row"><dt>{t(lang, 'products.applications')}</dt><dd>{product.applications.join(' · ')}</dd></div>
+          <div class="spec-row"><dt>Category</dt><dd>{t(lang, `products.${product.category}`)}</dd></div>
+          <div class="spec-row"><dt>Tooling</dt><dd>Custom section development from drawing or sample</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h2>{t(lang, 'products.features')}</h2>
+        <ul class="checklist">
+          {product.features.map((f) => <li>{f}</li>)}
+        </ul>
+        <p style="margin-top:1.3rem;color:var(--ink-soft)">{product.summary}</p>
+        <div style="margin-top:1.8rem">
+          <InquiryForm lang={lang} site={site} defaultProduct={product.title} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head"><h2>{t(lang, 'products.related')}</h2></div>
+        <div class="grid grid-3">{related.map((p) => <ProductCard lang={lang} product={p} />)}</div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { LOCALE_CODES, localizedPath } from '../../../i18n/config';
+import { t } from '../../../i18n/ui';
+import { loadContent } from '../../../lib/wp';
+import { absUrl, articleSchema, breadcrumbSchema } from '../../../lib/seo';
+import type { NewsItem } from '../../../lib/wp';
+
+export async function getStaticPaths() {
+  const { news } = await loadContent();
+  return LOCALE_CODES.flatMap((lang) =>
+    news.map((item) => ({ params: { lang, slug: item.slug }, props: { item } })),
+  );
+}
+
+interface Props { item: NewsItem; }
+const { lang } = Astro.params;
+const { item } = Astro.props;
+const { site } = await loadContent();
+const siteUrl = Astro.site?.toString();
+const pagePath = `news/${item.slug}/`;
+const schemas = [
+  articleSchema(item, absUrl(localizedPath(lang, pagePath), siteUrl), absUrl(item.image, siteUrl)),
+  breadcrumbSchema([
+    { name: t(lang, 'nav.home'), url: absUrl(localizedPath(lang), siteUrl) },
+    { name: t(lang, 'news.title'), url: absUrl(localizedPath(lang, 'news/'), siteUrl) },
+    { name: item.title, url: absUrl(localizedPath(lang, pagePath), siteUrl) },
+  ]),
+];
+---
+
+<BaseLayout lang={lang} title={item.title} description={item.excerpt} path={pagePath} site={site} schemas={schemas}>
+  <section class="page-head">
+    <div class="container" style="max-width:900px">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={localizedPath(lang)}>{t(lang, 'nav.home')}</a> /
+        <a href={localizedPath(lang, 'news/')}>{t(lang, 'news.title')}</a> / {item.title}
+      </nav>
+      <span class="eyebrow">{item.date} · {item.category.replace('-', ' ')}</span>
+      <h1>{item.title}</h1>
+      <p>{item.excerpt}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container" style="max-width:860px">
+      <img src={item.image} alt={item.title} width="860" height="480" style="border-radius:10px;margin-bottom:2rem" loading="lazy" />
+      <div class="article-body" style="font-size:1.03rem;color:var(--ink-soft)">
+        {item.body.map((p) => <p>{p}</p>)}
+      </div>
+      <div style="margin-top:2rem">
+        <a class="btn btn-outline" href={localizedPath(lang, 'news/')}>← {t(lang, 'news.back')}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

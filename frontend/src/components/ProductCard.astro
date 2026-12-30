@@ -1,0 +1,20 @@
+---
+import { localizedPath } from '../i18n/config';
+import { t } from '../i18n/ui';
+import type { Product } from '../lib/wp';
+
+interface Props { lang: string; product: Product; }
+const { lang, product } = Astro.props;
+---
+
+<article class="card">
+  <a href={localizedPath(lang, `products/${product.slug}/`)} class="card-media">
+    <img src={product.image} alt={`${product.title} — ${product.material}`} loading="lazy" width="600" height="450" />
+  </a>
+  <div class="card-body">
+    <span class="tag">{t(lang, `products.${product.category}`)}</span>
+    <h3><a href={localizedPath(lang, `products/${product.slug}/`)}>{product.title}</a></h3>
+    <p>{product.summary}</p>
+    <a class="card-link" href={localizedPath(lang, `products/${product.slug}/`)}>{t(lang, 'common.learnMore')} →</a>
+  </div>
+</article>

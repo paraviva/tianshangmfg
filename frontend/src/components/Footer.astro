@@ -1,0 +1,51 @@
+---
+import { localizedPath } from '../i18n/config';
+import { t } from '../i18n/ui';
+import type { SiteInfo } from '../lib/wp';
+
+interface Props { lang: string; site: SiteInfo; }
+const { lang, site } = Astro.props;
+const c = site.contact;
+const placeholder = (v: string) => (!v || v.startsWith('PLACEHOLDER'));
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:1rem">
+          <span class="brand-mark">TS</span>
+          <span>{site.brand.shortName}<small>FROM SIGNAL TO SYSTEM</small></span>
+        </div>
+        <p>{t(lang, 'footer.about')}</p>
+        <p class="footer-muted">{site.brand.manufacturer}</p>
+      </div>
+      <div>
+        <h3>{t(lang, 'footer.quickLinks')}</h3>
+        <a href={localizedPath(lang, 'products/')}>{t(lang, 'nav.products')}</a>
+        <a href={localizedPath(lang, 'industries/architectural-sealing/')}>{t(lang, 'nav.industries')}</a>
+        <a href={localizedPath(lang, 'about/')}>{t(lang, 'nav.about')}</a>
+        <a href={localizedPath(lang, 'projects/')}>{t(lang, 'nav.projects')}</a>
+        <a href={localizedPath(lang, 'news/')}>{t(lang, 'nav.insights')}</a>
+      </div>
+      <div>
+        <h3>{t(lang, 'footer.products')}</h3>
+        <a href={localizedPath(lang, 'products/')}>EPDM Seal Strips</a>
+        <a href={localizedPath(lang, 'products/')}>Co-Extruded Foam Seals</a>
+        <a href={localizedPath(lang, 'products/')}>Marine Fender & Hatch Seals</a>
+        <a href={localizedPath(lang, 'products/')}>Automotive Weatherstrips</a>
+      </div>
+      <div>
+        <h3>{t(lang, 'footer.contact')}</h3>
+        <p>Email: {placeholder(c.exportEmail) ? <span class="placeholder">TO BE CONFIRMED</span> : c.exportEmail}</p>
+        <p>WhatsApp: {placeholder(c.whatsapp) ? <span class="placeholder">TO BE CONFIRMED</span> : c.whatsapp}</p>
+        <p>Tel: {placeholder(c.phone) ? <span class="placeholder">TO BE CONFIRMED</span> : c.phone}</p>
+        <p>Factory: {c.factoryLocation}</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} {site.brand.exporter}. {t(lang, 'footer.rights')}</span>
+      <span>ECHO 5F TRADING · DIGITAL GROWTH · 5FGEO.COM</span>
+    </div>
+  </div>
+</footer>

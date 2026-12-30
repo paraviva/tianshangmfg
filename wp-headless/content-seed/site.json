@@ -1,0 +1,52 @@
+{
+  "locale": "en",
+  "brand": {
+    "shortName": "Tianshang",
+    "exporter": "Chengdu Paerfei Trading Co., Ltd.",
+    "manufacturer": "Hebei Tianshang Rubber & Plastic Products Co., Ltd.",
+    "formerName": "Xinxing Rubber Factory",
+    "tagline": "Rubber Sealing Solutions, Engineered to Last",
+    "description": "Export arm Chengdu Paerfei Trading Co., Ltd. supplies extruded rubber and plastic sealing profiles manufactured by Hebei Tianshang Rubber & Plastic Products Co., Ltd. — an ISO 9001 certified producer with roots in 1987 and an annual output above 10,000 tonnes.",
+    "founded": 1987,
+    "incorporated": 2004,
+    "trademarks": [
+      "Tianshang",
+      "Laotian"
+    ],
+    "certifications": [
+      "ISO 9001",
+      "EU RoHS",
+      "CE"
+    ],
+    "facilityAreaSqm": 23000,
+    "fixedAssetsCNY": 50000000,
+    "annualCapacityTons": 10000,
+    "extrusionLines": {
+      "epdm": 15,
+      "pvc_rubber_plastic": 12,
+      "thermoplastic_elastomer": 6,
+      "co_extrusion": 5
+    },
+    "appearancePatents": 8,
+    "exportMarkets": [
+      "Middle East",
+      "Southeast Asia"
+    ],
+    "domainsServed": [
+      "Architectural",
+      "Marine",
+      "Automotive"
+    ]
+  },
+  "contact": {
+    "status": "PLACEHOLDER_PENDING_PARTY_A",
+    "exportEmail": "PLACEHOLDER_EXPORT_EMAIL",
+    "whatsapp": "PLACEHOLDER_WHATSAPP",
+    "phone": "PLACEHOLDER_EXPORT_PHONE",
+    "contactPerson": "PLACEHOLDER_CONTACT_PERSON",
+    "officeAddress": "PLACEHOLDER_OFFICE_ADDRESS",
+    "factoryLocation": "Wei County, Xingtai, Hebei, China",
+    "responseSla": "2h acknowledgement / 8h follow-up / 24h proposal / 48h result / 72h closure",
+    "note": "Replace all PLACEHOLDER_* values with confirmed export contact details before go-live."
+  }
+}

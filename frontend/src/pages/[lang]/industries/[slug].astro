@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import { LOCALE_CODES, localizedPath } from '../../../i18n/config';
+import { t } from '../../../i18n/ui';
+import { loadContent } from '../../../lib/wp';
+import { absUrl, breadcrumbSchema, faqSchema } from '../../../lib/seo';
+import type { Industry } from '../../../lib/wp';
+
+export async function getStaticPaths() {
+  const { industries } = await loadContent();
+  return LOCALE_CODES.flatMap((lang) =>
+    industries.map((industry) => ({ params: { lang, slug: industry.slug }, props: { industry } })),
+  );
+}
+
+interface Props { industry: Industry; }
+const { lang } = Astro.params;
+const { industry } = Astro.props;
+const { site, products } = await loadContent();
+const siteUrl = Astro.site?.toString();
+const pagePath = `industries/${industry.slug}/`;
+const related = products.filter((p) => p.category === industry.category).slice(0, 3);
+const schemas = [
+  breadcrumbSchema([
+    { name: t(lang, 'nav.home'), url: absUrl(localizedPath(lang), siteUrl) },
+    { name: t(lang, 'industries.title'), url: absUrl(localizedPath(lang, 'about/'), siteUrl) },
+    { name: industry.title, url: absUrl(localizedPath(lang, pagePath), siteUrl) },
+  ]),
+  ...(industry.faq?.length ? [faqSchema(industry.faq)] : []),
+];
+---
+
+<BaseLayout lang={lang} title={industry.title} description={industry.summary} path={pagePath} site={site} schemas={schemas}>
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={localizedPath(lang)}>{t(lang, 'nav.home')}</a> / {industry.title}
+      </nav>
+      <span class="eyebrow">{industry.eyebrow}</span>
+      <h1>{industry.title}</h1>
+      <p>{industry.hero}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container detail-layout">
+      <div>
+        <div class="detail-media"><img src={industry.image} alt={industry.title} width="800" height="600" /></div>
+        <p style="margin-top:1.5rem;font-size:1.05rem;color:var(--ink-soft)">{industry.summary}</p>
+      </div>
+      <div>
+        <h2>{t(lang, 'industries.materials')}</h2>
+        <ul class="checklist">{industry.materials.map((m) => <li>{m}</li>)}</ul>
+        <h2 style="margin-top:2rem">{t(lang, 'industries.applications')}</h2>
+        <ul class="checklist">{industry.applications.map((a) => <li>{a}</li>)}</ul>
+        <div style="margin-top:1.5rem">
+          <a class="btn btn-primary" href={localizedPath(lang, 'contact/')}>{t(lang, 'products.requestQuote')}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {industry.faq?.length > 0 && (
+    <section class="section section-alt">
+      <div class="container" style="max-width:900px">
+        <h2 style="margin-bottom:1.5rem">{t(lang, 'industries.faq')}</h2>
+        {industry.faq.map((item) => (
+          <div class="faq-item"><h3>{item.q}</h3><p>{item.a}</p></div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {related.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-head"><h2>{t(lang, 'industries.relatedProducts')}</h2></div>
+          <a class="btn btn-outline" href={localizedPath(lang, 'products/')}>{t(lang, 'home.viewAll')} →</a>
+        </div>
+        <div class="grid grid-3">{related.map((p) => <ProductCard lang={lang} product={p} />)}</div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

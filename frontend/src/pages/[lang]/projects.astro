@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LOCALE_CODES, localizedPath } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+import { loadContent } from '../../lib/wp';
+import { absUrl, breadcrumbSchema, itemListSchema } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return LOCALE_CODES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const { site, cases } = await loadContent();
+const siteUrl = Astro.site?.toString();
+const schemas = [
+  breadcrumbSchema([
+    { name: t(lang, 'nav.home'), url: absUrl(localizedPath(lang), siteUrl) },
+    { name: t(lang, 'projects.title'), url: absUrl(localizedPath(lang, 'projects/'), siteUrl) },
+  ]),
+  itemListSchema(t(lang, 'projects.title'), cases.map((c) => ({ name: c.title, url: absUrl(localizedPath(lang, 'projects/'), siteUrl) }))),
+];
+---
+
+<BaseLayout lang={lang} title={t(lang, 'projects.title')} description={t(lang, 'projects.intro')} path="projects/" site={site} schemas={schemas}>
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={localizedPath(lang)}>{t(lang, 'nav.home')}</a> / {t(lang, 'projects.title')}</nav>
+      <span class="eyebrow">{t(lang, 'projects.eyebrow')}</span>
+      <h1>{t(lang, 'projects.title')}</h1>
+      <p>{t(lang, 'projects.intro')}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid grid-3">
+      {cases.map((c) => (
+        <article class="card">
+          <div class="card-media cover"><img src={c.image} alt={c.title} loading="lazy" width="600" height="450" /></div>
+          <div class="card-body"><span class="tag">{c.sector}</span><h3>{c.title}</h3><p>{c.summary}</p></div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

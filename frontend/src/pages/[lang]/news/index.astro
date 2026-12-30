@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { LOCALE_CODES, localizedPath } from '../../../i18n/config';
+import { t } from '../../../i18n/ui';
+import { loadContent } from '../../../lib/wp';
+import { absUrl, breadcrumbSchema, itemListSchema } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return LOCALE_CODES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const { site, news } = await loadContent();
+const siteUrl = Astro.site?.toString();
+const schemas = [
+  breadcrumbSchema([
+    { name: t(lang, 'nav.home'), url: absUrl(localizedPath(lang), siteUrl) },
+    { name: t(lang, 'news.title'), url: absUrl(localizedPath(lang, 'news/'), siteUrl) },
+  ]),
+  itemListSchema(t(lang, 'news.title'), news.map((n) => ({ name: n.title, url: absUrl(localizedPath(lang, `news/${n.slug}/`), siteUrl) }))),
+];
+---
+
+<BaseLayout lang={lang} title={t(lang, 'news.title')} description="Sealing material guides, industry trends and company updates from Tianshang." path="news/" site={site} schemas={schemas}>
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={localizedPath(lang)}>{t(lang, 'nav.home')}</a> / {t(lang, 'news.title')}</nav>
+      <span class="eyebrow">{t(lang, 'news.eyebrow')}</span>
+      <h1>{t(lang, 'news.title')}</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid grid-3">
+      {news.map((n) => (
+        <article class="card">
+          <a href={localizedPath(lang, `news/${n.slug}/`)} class="card-media cover">
+            <img src={n.image} alt={n.title} loading="lazy" width="600" height="450" />
+          </a>
+          <div class="card-body">
+            <span class="tag">{n.date} · {n.category.replace('-', ' ')}</span>
+            <h3><a href={localizedPath(lang, `news/${n.slug}/`)}>{n.title}</a></h3>
+            <p>{n.excerpt}</p>
+            <a class="card-link" href={localizedPath(lang, `news/${n.slug}/`)}>{t(lang, 'news.readMore')} →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

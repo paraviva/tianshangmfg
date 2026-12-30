@@ -1,0 +1,91 @@
+---
+import { t } from '../i18n/ui';
+import type { SiteInfo } from '../lib/wp';
+
+interface Props { lang: string; site: SiteInfo; defaultProduct?: string; }
+const { lang, site, defaultProduct = '' } = Astro.props;
+const c = site.contact;
+const isPlaceholder = !c.exportEmail || c.exportEmail.startsWith('PLACEHOLDER');
+const endpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT || '';
+---
+
+<div class="card" style="padding:1.6rem">
+  {isPlaceholder && !endpoint && <div class="notice">{t(lang, 'contact.placeholderNote')}</div>}
+  <h3 style="margin-bottom:1.2rem">{t(lang, 'contact.formTitle')}</h3>
+  <form id="inquiry-form" data-email={c.exportEmail} data-endpoint={endpoint} data-placeholder={isPlaceholder ? '1' : '0'} data-lang={lang}>
+    <div class="form-grid">
+      <div class="field">
+        <label for="f-name">{t(lang, 'contact.name')} *</label>
+        <input id="f-name" name="name" type="text" required autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="f-email">{t(lang, 'contact.email')} *</label>
+        <input id="f-email" name="email" type="email" required autocomplete="email" />
+      </div>
+      <div class="field">
+        <label for="f-company">{t(lang, 'contact.company')}</label>
+        <input id="f-company" name="company" type="text" autocomplete="organization" />
+      </div>
+      <div class="field">
+        <label for="f-country">{t(lang, 'contact.country')}</label>
+        <input id="f-country" name="country" type="text" />
+      </div>
+      <div class="field full">
+        <label for="f-product">{t(lang, 'contact.product')}</label>
+        <input id="f-product" name="product" type="text" value={defaultProduct} />
+      </div>
+      <div class="field full">
+        <label for="f-message">{t(lang, 'contact.message')} *</label>
+        <textarea id="f-message" name="message" rows="5" required></textarea>
+      </div>
+    </div>
+    <div style="margin-top:1.2rem">
+      <button class="btn btn-primary" type="submit">{t(lang, 'contact.submit')}</button>
+    </div>
+    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+  </form>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#inquiry-form');
+  const status = document.querySelector<HTMLElement>('#form-status');
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity() || !status) return;
+    const data = Object.fromEntries(new FormData(form).entries());
+    const endpoint = form.dataset.endpoint;
+    const email = form.dataset.email || '';
+    const placeholder = form.dataset.placeholder === '1';
+
+    if (endpoint) {
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...data, lang: form.dataset.lang }),
+        });
+        status.textContent = res.ok ? 'Thank you — your inquiry has been received.' : 'Submission failed. Please try again.';
+        if (res.ok) form.reset();
+      } catch {
+        status.textContent = 'Submission failed. Please try again.';
+      }
+      return;
+    }
+
+    const subject = `Inquiry: ${String(data.product || 'Sealing Profiles')} — ${String(data.company || data.name)}`;
+    const body = [
+      `Name: ${data.name}`,
+      `Email: ${data.email}`,
+      `Company: ${data.company || '-'}`,
+      `Country: ${data.country || '-'}`,
+      `Product / Application: ${data.product || '-'}`,
+      '',
+      String(data.message || ''),
+    ].join('\n');
+    const href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    status.textContent = placeholder
+      ? 'Export email is not configured yet — please send this draft to the confirmed address.'
+      : 'Opening your email client with the inquiry draft...';
+    window.location.href = href;
+  });
+</script>

@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LOCALE_CODES, localizedPath } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+import { loadContent } from '../../lib/wp';
+import { absUrl, breadcrumbSchema } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return LOCALE_CODES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const { site, pages } = await loadContent();
+const about = pages.about ?? {};
+const siteUrl = Astro.site?.toString();
+const schemas = [
+  breadcrumbSchema([
+    { name: t(lang, 'nav.home'), url: absUrl(localizedPath(lang), siteUrl) },
+    { name: t(lang, 'about.title'), url: absUrl(localizedPath(lang, 'about/'), siteUrl) },
+  ]),
+];
+---
+
+<BaseLayout lang={lang} title={t(lang, 'about.title')} description={about.headline || about.intro} path="about/" site={site} schemas={schemas}>
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={localizedPath(lang)}>{t(lang, 'nav.home')}</a> / {t(lang, 'about.title')}</nav>
+      <span class="eyebrow">{t(lang, 'about.eyebrow')}</span>
+      <h1>{about.headline || t(lang, 'about.title')}</h1>
+      <p>{about.intro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container detail-layout">
+      <div>
+        <div class="detail-media"><img src={about.image} alt="Tianshang rubber sealing production" width="800" height="600" /></div>
+        <div class="hero-stats" style="margin-top:1.5rem;border-radius:8px;overflow:hidden">
+          {(about.stats ?? []).map((s: any) => (
+            <div class="hero-stat"><strong>{s.value}</strong><span>{s.label}</span></div>
+          ))}
+        </div>
+      </div>
+      <div>
+        {(about.paragraphs ?? []).map((p: string) => <p style="color:var(--ink-soft)">{p}</p>)}
+        <h2 style="margin-top:1.8rem">{t(lang, 'about.certifications')}</h2>
+        <ul class="checklist">{(about.certifications ?? []).map((c: string) => <li>{c}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">1987 — 2025</span><h2>{t(lang, 'about.history')}</h2></div>
+      <div class="grid grid-3">
+        {(about.milestones ?? []).map((m: any) => (
+          <div class="feature-item"><div class="num">{m.year}</div><p style="margin-top:.4rem">{m.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>{t(lang, 'about.advantages')}</h2></div>
+      <div class="feature-grid">
+        {(about.advantages ?? []).map((a: any, i: number) => (
+          <div class="feature-item"><div class="num">0{i + 1}</div><h3>{a.title}</h3><p>{a.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head"><h2>{t(lang, 'about.service')}</h2></div>
+      <div class="grid grid-3">
+        {(about.serviceStandards ?? []).map((s: any) => (
+          <div class="feature-item"><h3>{s.title}</h3><p>{s.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

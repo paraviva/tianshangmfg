@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { LOCALE_CODES, localizedPath } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+import { loadContent } from '../../lib/wp';
+import { absUrl, itemListSchema, organizationSchema, websiteSchema } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return LOCALE_CODES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const content = await loadContent();
+const { site, products, industries, cases, news, pages } = content;
+const about = pages.about ?? {};
+const featured = [
+  products.find((p) => p.slug === 'epdm-rubber-seal-strip-01'),
+  products.find((p) => p.slug === 'co-extruded-foam-composite-seal-01'),
+  products.find((p) => p.slug === 'marine-watertight-door-seal'),
+  products.find((p) => p.slug === 'marine-fender-strip-a'),
+  products.find((p) => p.slug === 'automotive-sunroof-weatherstrip'),
+  products.find((p) => p.slug === 'exterior-glazing-gasket-01'),
+].filter(Boolean) as typeof products;
+const siteUrl = Astro.site?.toString();
+const stats = about.stats ?? [];
+const advantages = about.advantages ?? [];
+
+const schemas = [
+  organizationSchema(site, siteUrl || 'https://example.com'),
+  websiteSchema(siteUrl || 'https://example.com'),
+  itemListSchema(
+    'Featured Rubber Sealing Profiles',
+    featured.map((p) => ({
+      name: p.title,
+      url: absUrl(localizedPath(lang, `products/${p.slug}/`), siteUrl),
+      image: absUrl(p.image, siteUrl),
+    })),
+  ),
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={site.brand.shortName}
+  description={site.brand.description}
+  path=""
+  site={site}
+  schemas={schemas}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">{t(lang, 'hero.eyebrow')}</span>
+        <h1>{t(lang, 'hero.title')}</h1>
+        <p>{t(lang, 'hero.subtitle')}</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href={localizedPath(lang, 'contact/')}>{t(lang, 'hero.ctaPrimary')}</a>
+          <a class="btn btn-light" href={localizedPath(lang, 'products/')}>{t(lang, 'hero.ctaSecondary')}</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="/images/products/prod-161-22729165_1766651152.jpg" alt="EPDM rubber sealing profile cross sections" width="800" height="600" fetchpriority="high" />
+      </div>
+    </div>
+    <div class="hero-stats">
+      {stats.map((s: any) => (
+        <div class="hero-stat"><strong>{s.value}</strong><span>{s.label}</span></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head-row">
+        <div class="section-head">
+          <span class="eyebrow">{t(lang, 'home.productsEyebrow')}</span>
+          <h2>{t(lang, 'home.productsTitle')}</h2>
+          <p>{t(lang, 'home.productsDesc')}</p>
+        </div>
+        <a class="btn btn-outline" href={localizedPath(lang, 'products/')}>{t(lang, 'home.viewAll')} →</a>
+      </div>
+      <div class="grid grid-3">
+        {featured.map((p) => <ProductCard lang={lang} product={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">{t(lang, 'home.industriesEyebrow')}</span>
+        <h2>{t(lang, 'home.industriesTitle')}</h2>
+      </div>
+      <div class="grid grid-3">
+        {industries.map((ind) => (
+          <article class="card">
+            <a href={localizedPath(lang, `industries/${ind.slug}/`)} class="card-media cover">
+              <img src={ind.image} alt={ind.title} loading="lazy" width="600" height="450" />
+            </a>
+            <div class="card-body">
+              <span class="tag">{ind.eyebrow}</span>
+              <h3><a href={localizedPath(lang, `industries/${ind.slug}/`)}>{ind.title}</a></h3>
+              <p>{ind.summary}</p>
+              <a class="card-link" href={localizedPath(lang, `industries/${ind.slug}/`)}>{t(lang, 'common.learnMore')} →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">{t(lang, 'home.whyEyebrow')}</span>
+        <h2>{t(lang, 'home.whyTitle')}</h2>
+      </div>
+      <div class="feature-grid">
+        {advantages.map((a: any, i: number) => (
+          <div class="feature-item">
+            <div class="num">0{i + 1}</div>
+            <h3>{a.title}</h3>
+            <p>{a.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head-row">
+        <div class="section-head">
+          <span class="eyebrow">{t(lang, 'home.projectsEyebrow')}</span>
+          <h2>{t(lang, 'home.projectsTitle')}</h2>
+        </div>
+        <a class="btn btn-outline" href={localizedPath(lang, 'projects/')}>{t(lang, 'home.viewAll')} →</a>
+      </div>
+      <div class="grid grid-3">
+        {cases.slice(0, 6).map((c) => (
+          <article class="card">
+            <div class="card-media cover"><img src={c.image} alt={c.title} loading="lazy" width="600" height="450" /></div>
+            <div class="card-body"><span class="tag">{c.sector}</span><h3>{c.title}</h3></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head-row">
+        <div class="section-head">
+          <span class="eyebrow">{t(lang, 'home.insightsEyebrow')}</span>
+          <h2>{t(lang, 'home.insightsTitle')}</h2>
+        </div>
+        <a class="btn btn-outline" href={localizedPath(lang, 'news/')}>{t(lang, 'home.viewAll')} →</a>
+      </div>
+      <div class="grid grid-3">
+        {news.slice(0, 3).map((n) => (
+          <article class="card">
+            <div class="card-media cover"><img src={n.image} alt={n.title} loading="lazy" width="600" height="450" /></div>
+            <div class="card-body">
+              <span class="tag">{n.date}</span>
+              <h3><a href={localizedPath(lang, `news/${n.slug}/`)}>{n.title}</a></h3>
+              <p>{n.excerpt}</p>
+              <a class="card-link" href={localizedPath(lang, `news/${n.slug}/`)}>{t(lang, 'news.readMore')} →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <span class="eyebrow">{t(lang, 'contact.eyebrow')}</span>
+          <h2>{t(lang, 'home.ctaTitle')}</h2>
+          <p>{t(lang, 'home.ctaDesc')}</p>
+        </div>
+        <a class="btn btn-primary" href={localizedPath(lang, 'contact/')}>{t(lang, 'hero.ctaPrimary')}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

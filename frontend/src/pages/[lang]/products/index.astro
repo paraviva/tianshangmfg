@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import { LOCALE_CODES, localizedPath } from '../../../i18n/config';
+import { t } from '../../../i18n/ui';
+import { loadContent } from '../../../lib/wp';
+import { absUrl, breadcrumbSchema, itemListSchema } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return LOCALE_CODES.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const { site, products } = await loadContent();
+const siteUrl = Astro.site?.toString();
+const categories = ['all', 'architectural', 'marine', 'automotive'];
+const schemas = [
+  breadcrumbSchema([
+    { name: t(lang, 'nav.home'), url: absUrl(localizedPath(lang), siteUrl) },
+    { name: t(lang, 'nav.products'), url: absUrl(localizedPath(lang, 'products/'), siteUrl) },
+  ]),
+  itemListSchema(
+    t(lang, 'products.title'),
+    products.map((p) => ({
+      name: p.title,
+      url: absUrl(localizedPath(lang, `products/${p.slug}/`), siteUrl),
+      image: absUrl(p.image, siteUrl),
+    })),
+  ),
+];
+---
+
+<BaseLayout lang={lang} title={t(lang, 'products.title')} description={t(lang, 'products.intro')} path="products/" site={site} schemas={schemas}>
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={localizedPath(lang)}>{t(lang, 'nav.home')}</a> / {t(lang, 'nav.products')}
+      </nav>
+      <span class="eyebrow">{t(lang, 'products.eyebrow')}</span>
+      <h1>{t(lang, 'products.title')}</h1>
+      <p>{t(lang, 'products.intro')}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="filters" role="group" aria-label="Filter by category">
+        {categories.map((cat, i) => (
+          <button class:list={['filter-btn', { active: i === 0 }]} type="button" data-filter={cat}>
+            {t(lang, cat === 'all' ? 'products.all' : `products.${cat}`)}
+          </button>
+        ))}
+      </div>
+      <div class="grid grid-3" data-product-grid>
+        {products.map((p) => (
+          <div data-category={p.category}><ProductCard lang={lang} product={p} /></div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.filter;
+        document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll<HTMLElement>('[data-category]').forEach((el) => {
+          el.style.display = cat === 'all' || el.dataset.category === cat ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>
